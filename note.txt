@@ -1,0 +1,13 @@
+Notes for Domain Checker:
+- Redesigned the UI/UX (Workbook → Sheet sidebar tree, responsive layout, light/dark theme toggle)
+- Updated the backend (WorkbookService, SheetService, /api/domains/delete, and Google Sheets/Drive URL import support)
+- Added configurable scan batch limits and multi-domain/sub-account Excel import parsing
+- Added fast Cancel Scan button and graceful cancellation handling
+- Added an Analytics Dashboard feature with visual charts and Summary CSV export
+- Added a brand logo
+- Added copy-pasting and import button functionality for spreadsheet/Excel data
+- Added Pending status tracking and filtering
+- Added Domain Age Legitimacy tracking and filtering.
+- Added Domain Hosting information per domain record.
+- Added supporting features across the app and dashboard.
+- Added working Renewal Dates and scenario-based Email Alert drafts/logging (including 5-day pre-renewal alerts).

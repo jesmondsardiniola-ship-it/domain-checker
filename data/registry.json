@@ -1,0 +1,33 @@
+{
+  "ca27424b": {
+    "name": "Mailjet Domain Cleanup (1)",
+    "filename": "ca27424b_Mailjet Domain Cleanup _1_.xlsx",
+    "sheets": [
+      "IAO",
+      "ILO CS APAC",
+      "ILO CS NAM",
+      "ILO MKTG",
+      "DVO",
+      "Sheet2"
+    ],
+    "imported_at": "2026-11-24T01:55:52Z"
+  },
+  "6c0f20f0": {
+    "name": "domain_checker_test_data",
+    "filename": "6c0f20f0_domain_checker_test_data.xlsx",
+    "sheets": [
+      "Domains",
+      "Summary"
+    ],
+    "imported_at": "2026-11-30T09:31:44Z"
+  },
+  "b57a5459": {
+    "name": "domain_checker_sample_test_v2",
+    "filename": "b57a5459_domain_checker_sample_test_v2.xlsx",
+    "sheets": [
+      "Column_Layout",
+      "Section_Layout"
+    ],
+    "imported_at": "2026-11-30T09:32:48Z"
+  }
+}

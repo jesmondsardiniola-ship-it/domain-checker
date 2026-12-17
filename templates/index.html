@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#231F20">
+  <title>Domain Checker Pro v3 — CallboxOne</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Geist+Mono:wght@400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='13') }}">
+  <script>
+    (() => {
+      try {
+        const isMobile = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+        const shouldCollapse = isMobile || localStorage.getItem('dc_sidebar_collapsed') === 'true';
+        if (shouldCollapse) {
+          document.documentElement.classList.add('sidebar-collapsed-init');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+
+<div class="shell" id="appShell">
+
+  <!-- ── Sidebar ──────────────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <img src="{{ url_for('static', filename='tech_logo.png') }}" alt="" class="brand-logo-img">
+          </div>
+          <div class="brand-meta">
+            <span class="sidebar-title">Domain Checker</span>
+            <span class="badge-pro">PRO v3</span>
+          </div>
+        </div>
+
+        <div class="sidebar-header-actions">
+          <button type="button" id="btnThemeToggle" class="btn-icon-subtle" title="Toggle light/dark mode" aria-label="Toggle theme">
+            <span id="themeIcon">☀️</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Import Section -->
+      <div class="sidebar-section">
+        <div class="section-label">DATA SOURCE</div>
+        <label class="btn-sidebar-import" title="Upload Excel file (.xlsx)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Excel (.xlsx)</span>
+          <input id="inputFileUpload" type="file" accept=".xlsx" hidden>
+        </label>
+
+        <div class="sidebar-url-row">
+          <input id="inputExcelUrl" type="url" placeholder="Paste .xlsx URL…" class="sidebar-url-input">
+          <button type="button" id="btnImportUrl" class="btn-icon" title="Import from URL" aria-label="Import from URL">⬇</button>
+        </div>
+      </div>
+
+      <!-- Workbook Tree -->
+      <div class="sidebar-section wb-section">
+        <div class="section-label">WORKBOOKS &amp; SHEETS</div>
+        <div class="wb-tree" id="wbTree">
+          <div class="wb-empty" id="wbEmpty">
+            <div class="empty-icon">📂</div>
+            <p>No workbooks loaded</p>
+            <span>Upload an .xlsx file or paste a URL to begin testing.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Search (Bottom of Sidebar) -->
+      <div class="sidebar-search-footer">
+        <div class="input-with-icon">
+          <svg class="field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="globalSearch" type="search" placeholder="Global search…">
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- ── Main Content ──────────────────────────────────────────────────────── -->
+  <main class="content">
+
+    <!-- Steady Top bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button type="button" id="btnToggleSidebar" class="sidebar-edge-toggle" title="Toggle sidebar" aria-label="Toggle sidebar" aria-controls="sidebar" aria-expanded="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="active-context" id="activeContext">
+          <span class="ctx-label">No sheet selected</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="{{ url_for('index') }}" aria-label="Domains" class="nav-link active">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Domains</span>
+        </a>
+        <a href="{{ url_for('analytics_page') }}" aria-label="Analytics Dashboard" class="nav-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Analytics<span class="nav-extra"> Dashboard</span></span>
+        </a>
+        <a href="http://nv-dashboard.callboxinc.net:8080/" aria-label="Homepage" class="btn-home">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Homepage</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- KPI Stats Bar -->
+    <section class="stats-bar" id="statsBar">
+      <div class="stat-card" id="statTotal"><span>Total</span><strong>—</strong></div>
+      <div class="stat-card good" id="statGood"><span>Good</span><strong>—</strong></div>
+      <div class="stat-card bad" id="statBad"><span>Bad</span><strong>—</strong></div>
+      <div class="stat-card expired" id="statExpired"><span>Expired</span><strong>—</strong></div>
+      <div class="stat-card pending" id="statPending"><span>Pending</span><strong>—</strong></div>
+    </section>
+
+    <!-- Control Deck (Toolbox + Filters) -->
+    <section class="panel control-deck">
+      <div class="toolbox-row">
+        <div class="input-group">
+          <input id="inputDomain" type="text" placeholder="Enter domain (e.g. example.com)" autocomplete="off">
+          <button type="button" id="btnAddDomain" class="btn btn-primary">+ Add &amp; Scan</button>
+        </div>
+        <div class="scan-actions">
+          <select id="scanBatchSize" class="batch-select" title="Choose scan batch size" aria-label="Choose scan batch size">
+            <option value="10">Batch: 10</option>
+            <option value="20">Batch: 20</option>
+            <option value="30" selected>Batch: 30</option>
+            <option value="40">Batch: 40</option>
+            <option value="50">Batch: 50</option>
+            <option value="all">Scan All</option>
+          </select>
+          <button type="button" id="btnScanAll" class="btn btn-accent">⟳ Scan All (Sheet)</button>
+          <button type="button" id="btnScanSelected" class="btn btn-secondary" disabled>⟳ Scan Selected</button>
+          <button type="button" id="btnCancelScan" class="btn btn-ghost hidden" title="Stop active scan">✕ Cancel Scan</button>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div id="progressWrap" class="progress-wrap hidden">
+        <div class="progress-label">
+          <span id="progressText">Scanning…</span>
+          <span id="progressCount" class="mono">0 / 0</span>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+
+      <!-- Toast area -->
+      <div id="toastArea" class="toast-area" aria-live="polite"></div>
+
+      <div class="divider"></div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <div class="input-with-icon filter-search">
+          <svg class="field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="search" placeholder="Search domain, note, provider…">
+        </div>
+        <select id="filterStatus" aria-label="Filter by status">
+          <option value="">All Statuses</option>
+          <option value="Good">Good</option>
+          <option value="Bad">Bad</option>
+          <option value="Expired">Expired</option>
+          <option value="Pending">Pending</option>
+        </select>
+        <select id="filterIpType" aria-label="Filter by IP type">
+          <option value="">All IP Types</option>
+          <option value="Hosting">Hosting</option>
+          <option value="ISP">ISP</option>
+          <option value="SWIP">SWIP</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+        <select id="filterAgeLegitimacy" aria-label="Filter by age legitimacy">
+          <option value="">All Age Legitimacy</option>
+          <option value="Aged / Trusted">Aged / Trusted</option>
+          <option value="Established">Established</option>
+          <option value="Recent">Recent</option>
+          <option value="Young (Warm-up)">Young (Warm-up)</option>
+          <option value="New / Risky">New / Risky</option>
+          <option value="High Risk (<30d)">High Risk (&lt;30d)</option>
+          <option value="Unknown (Redacted)">Unknown (Redacted)</option>
+          <option value="Lookup Failed">Lookup Failed</option>
+        </select>
+        <select id="filterRenewalAlert" aria-label="Filter by renewal alert scenario">
+          <option value="">All Renewal Alerts</option>
+          <option value="5d">5-Day Alert (1–5d)</option>
+          <option value="urgent">Due Today (0d)</option>
+          <option value="expired">Expired / Overdue</option>
+          <option value="healthy">Healthy (&gt;5d)</option>
+          <option value="pending">Pending Date</option>
+        </select>
+        <button type="button" id="btnClearFilters" class="btn btn-ghost btn-sm">✕ Clear</button>
+        <button type="button" id="btnExport" class="btn btn-secondary btn-sm" disabled>⬇ Export</button>
+        <span id="filterCount" class="muted-label mono"></span>
+      </div>
+    </section>
+
+    <!-- Global search results overlay -->
+    <div id="searchResults" class="search-results hidden"></div>
+
+    <!-- Domain table -->
+    <section class="panel table-panel">
+      <div class="table-wrap" role="region" aria-label="Domain results table" tabindex="0">
+        <table id="domainTable">
+          <thead>
+            <tr>
+              <th class="col-check sticky-col-1"><input type="checkbox" id="checkAll" title="Select all"></th>
+              <th class="sticky-col-2">Domain</th>
+              <th>Type</th>
+              <th>Sub-account</th>
+              <th>Status</th>
+              <th>IP</th>
+              <th>IP Type</th>
+              <th>Hosting Provider</th>
+              <th>Domain BL</th>
+              <th>IP BL</th>
+              <th>SPF</th>
+              <th>DKIM</th>
+              <th>DMARC</th>
+              <th>DNS</th>
+              <th>Usage</th>
+              <th>Created</th>
+              <th>Age</th>
+              <th>Age Legitimacy</th>
+              <th>Rep.</th>
+              <th>Scan Status</th>
+              <th>Last Scanned</th>
+              <th>Renewal Date</th>
+              <th>Renewal Alert</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr id="emptyRow">
+              <td colspan="24" class="empty-state">Select a workbook and sheet from the sidebar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination-bar" id="paginationBar">
+        <button type="button" id="btnPrevPage" class="btn btn-ghost btn-sm" disabled>← Prev</button>
+        <span id="pageInfo" class="muted-label mono">Page 1 of 1</span>
+        <button type="button" id="btnNextPage" class="btn btn-ghost btn-sm" disabled>Next →</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Renewal Email Alert Preview Modal -->
+<div id="alertModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div>
+        <h2 id="alertModalTitle" class="modal-title">Renewal Email Alert</h2>
+        <p id="alertModalSubtitle" class="muted-label"></p>
+      </div>
+      <button type="button" id="btnCloseAlertModal" class="btn-icon-subtle" aria-label="Close modal">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-field">
+        <label for="alertRecipientInput">Recipient Email</label>
+        <input id="alertRecipientInput" type="email" placeholder="it-alerts@callboxinc.com">
+      </div>
+      <div class="modal-field">
+        <label for="alertSubjectPreview">Subject</label>
+        <input id="alertSubjectPreview" type="text" readonly>
+      </div>
+      <div class="modal-field">
+        <label for="alertBodyPreview">Email Body Preview</label>
+        <textarea id="alertBodyPreview" rows="8" readonly></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" id="btnCopyAlertEmail" class="btn btn-ghost btn-sm">Copy Draft</button>
+      <button type="button" id="btnSendAlertEmail" class="btn btn-primary btn-sm">Send / Log Alert</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js', v='13') }}"></script>
+
+</body>
+</html>
